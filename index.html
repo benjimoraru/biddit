@@ -70,6 +70,8 @@
     transition: all 0.2s;
   }
   .nav-cta:hover { background: var(--ink); color: var(--paper); }
+  .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+  .nav-deck { border-color: rgba(14,14,12,0.12); }
 
   .lang-switch {
     display: flex;
@@ -435,7 +437,9 @@
   .hero > *:nth-child(5) { animation-delay: 0.4s; }
 
   @media (max-width: 600px) {
-    nav { padding: 1.25rem 1.25rem; }
+    nav { padding: 1.25rem 1.25rem; flex-wrap: wrap; row-gap: 0.75rem; }
+    .nav-actions { gap: 0.4rem; }
+    .nav-cta { font-size: 0.78rem; padding: 0.45rem 0.8rem; }
     .hero { padding: 4rem 1.25rem 3rem; }
     .section { padding: 3.5rem 1.25rem; }
     .difference { padding: 2.5rem 1.5rem; border-radius: 16px; }
@@ -454,7 +458,10 @@
     <button class="lang-btn active" onclick="setLang('en')">EN</button>
     <button class="lang-btn" onclick="setLang('de')">DE</button>
   </div>
-  <a href="#signup" class="nav-cta" id="nav-cta">Get early access</a>
+  <div class="nav-actions">
+    <a href="https://claude.ai/artifact/1hEHMSJbDgiYaCPhCGTiaH" class="nav-cta nav-deck" id="nav-deck" target="_blank" rel="noopener">Pitch deck</a>
+    <a href="#signup" class="nav-cta" id="nav-cta">Get early access</a>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -577,6 +584,7 @@
   const i18n = {
     en: {
       navCta: 'Get early access',
+      navDeck: 'Pitch deck',
       eyebrow: 'Early access — Berlin',
       signupBox: 'Join the waitlist — tell us if you\'re buying or selling',
       roleSell: 'I want to sell',
@@ -617,6 +625,7 @@
     },
     de: {
       navCta: 'Frühen Zugang sichern',
+      navDeck: 'Pitch-Deck',
       eyebrow: 'Früher Zugang — Berlin',
       signupBox: 'Auf die Warteliste — sag uns ob du kaufst oder verkaufst',
       roleSell: 'Ich möchte verkaufen',
@@ -675,6 +684,7 @@
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase() === lang));
     const t = i18n[lang];
     document.getElementById('nav-cta').textContent = t.navCta;
+    document.getElementById('nav-deck').textContent = t.navDeck;
     document.querySelector('.hero-eyebrow').textContent = t.eyebrow;
     document.querySelector('.signup-box p').textContent = t.signupBox;
     const roleBtns = document.querySelectorAll('.role-btn');
